@@ -1,0 +1,106 @@
+---
+title: Deploying a full stack app with docker
+description: An account of the process of learning to deploy a full app via docker
+date: July 13, 2025
+slug: deploying-full-stack-with-docker
+published: false
+---
+
+
+## Background and Inspiration
+
+At my current job, I have been working with multiple technologies I have little to no experience with. 
+- Docker 
+- Python
+- FastAPI
+- Angular
+- Github Actions
+- Postgres
+- Alembic
+
+That's not to say I am not familiar with databases, APIs, CI/CD, or the tidy wrapping of projects into an easily manageable/deployable
+package- But the nuance of these individual frameworks/libraries/services are new to me. And to be honest- a lot of the finer points are
+as well. 
+
+I decided it would be a good idea to try to replicate this tech stack on a local project, for a few reasons. First and foremost, I hope 
+it will be fun. Ideally I can learn a few things in the process. But one of the biggest reasons is control. Working in a larger company, 
+things are locked down to such a degree it's often hard to learn what is even possible with a service. A prime example would be working
+with any AWS service. As a dev, I am locked down to such an extreme degree, I can't even edit configs within the AWS console (in
+the sandbox account!) This makes research stories (such as integrating with other services that involve provisioning roles/ ingres/egres rules)
+incredibly difficult. All changes must go through an official PR to be deployed via a pipeline. Long story short- having admin access
+to all the tooling will make the job of learning how things connect/ playing around with all the options much easier.
+
+In order to not get bogged down and lose steam, while still taking the time to document the journey, I will not be going TOO into detail
+on every aspect of this process. I am using this post mainly as a kind of journal entry for myself- but I don't want to get so wrapped 
+up in polishing it that I lose drive on the actual implementation of the work. 
+
+## First Steps
+
+First things first, I wanted to get the big picture ideas down in a TODO list- and a very rough one at that.
+
+
+### General:
+-Get Postgres docker container up and running
+-Get fastapi backend stood up
+-Get Frontend UI stood up
+
+
+-Database (Postgres/Docker)
+-Install docker
+-Find Postgres image(container?) from docker registry
+
+### Backend (Python/FastAPI)
+-Create new python project
+-Determine package management (pip, virtual env, poetry, TBD)
+-Install alembic/postgres/fastapi to define DB models
+-Create docker compose file for DB layer in here- should it be in its own repository??
+
+-Set up DB connection
+-Get dummy data inserted (faker? Manual?) 
+
+### Frontend
+-Create Angular App (also GitHub?)
+-Define project structure use guards
+-Define service for fetching permissions
+-User authentication can be username/password- will need database tables for this
+
+### Database tables
+-User- Defines an individual user
+-Group- Defines a user access level
+-Permission- Defines access level on a page/column
+-Page- Defines a page within the app
+-Group Permission- Ties permission to a groupId
+-User Group - Ties user to a groupId
+
+
+## Backend Repo Setup
+
+I created a backend repo in github, cloned it locally, and defined the rough file structure. 
+
+```bash
+/backend-repo
+    /app
+        /main.py
+    docker-compose.yml
+    pyproject.toml
+    README.md
+```
+
+The `docker-compose.yml` file defines the postgres db service and pgadmin (for viewing the DB in browser). I installed 
+docker using homebrew, which I thought was all I'd need to do in order to spin up these services. Turns out, I also need
+to install an engine to actually run docker. Because I don't really care for a UI, I'll be using colima instead of Docker Desktop.
+How did I find out about Colima? ChatGPT, of course.
+
+One other issue I ran into was that newer versions of docker (I am using v28.3) treat `compose` as a plugin. I had to install it with homebrew 
+and then create a symbolic link to the plugin.
+
+Install plugin
+```bash 
+brew install docker-compose
+```
+
+Link plugin to docker install
+```bash
+mkdir -p ~/.docker/cli-plugins
+ln -sfn $(brew --prefix)/opt/docker-compose/bin/docker-compose ~/.docker/cli-plugins/docker-compose
+```

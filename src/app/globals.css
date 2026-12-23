@@ -5,7 +5,7 @@
 :root {
   /* --background: #ffffff;
   --foreground: #171717; */
-  --main-content: 48rem;
+  --main-content: 56rem;
 }
 
 /* @media (prefers-color-scheme: dark) {
@@ -49,7 +49,8 @@ body {
 }
 
 .navbar {
-  max-width: var(--main-content);
+  /* max-width: var(--main-content);  */
+  width: 100%;
   justify-content: start;
 
 }

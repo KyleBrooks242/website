@@ -52,7 +52,7 @@ function RoundedImage(props: any) {
 BrightCode.theme = {
   dark: "solarized-dark",
   light: "material-palenight",
-  lightSelector: '[data-theme="nord"]',
+  lightSelector: '[data-theme="material-palenight"]',
 }
 
 function Code({ children, ...props }: any) {

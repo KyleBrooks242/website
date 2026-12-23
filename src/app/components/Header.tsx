@@ -13,8 +13,9 @@ import {
 import { SunIcon as SunIconOutline, MoonIcon as MoonIconOutline} from "@heroicons/react/24/outline"
 
 
-const lightTheme = 'nord';
+const lightTheme = 'retro';
 const darkTheme = 'dark';
+const storageThemeName = 'kbrooks-website-theme';
 
 export default function Header () {
 
@@ -22,15 +23,15 @@ export default function Header () {
 
   const handleThemeToggle = () => {
     const newTheme = (theme === lightTheme) ? darkTheme : lightTheme
-    setTheme(theme === lightTheme ? darkTheme : lightTheme);
-    window.localStorage.setItem("theme", newTheme);
+    setTheme(newTheme);
+    window.localStorage.setItem(storageThemeName, newTheme);
     document?.querySelector("html")?.setAttribute("data-theme", newTheme);
   };
 
   useEffect(() => {
-    const theme = window.localStorage.getItem('theme') || darkTheme;
+    const theme = window.localStorage.getItem(storageThemeName) || darkTheme;
     setTheme(theme)
-    window.localStorage.setItem("theme", theme);
+    window.localStorage.setItem(storageThemeName, theme);
     document?.querySelector("html")?.setAttribute("data-theme", theme);
 
   }, []);

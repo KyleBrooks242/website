@@ -4,14 +4,14 @@ title: Building a Website with Angular
 description: A documentation of creating a website with Angular.js
 date: Jan 23, 2025
 slug: building-a-website-with-angular.js
-published: false
+published: true
 
 ---
 
 ## Background
 
 It's been several years since I've touched Angular, so I'm excited to see what I remember as well as what new things
-have been added!
+have been added! This post will have a few basic notes on concepts as I come across them. 
 
 
 ## Comparing to React 
@@ -151,7 +151,14 @@ with the `@Input` directive:
 For internal pages within your webpage, use `routerLink` instead of `href` to prevent full page reload
 Requires `RouterOutlet` and `RouterLink` 
 
-**Forms**
+**State Management**
 
-For managing forms programatically, choose `ReactiveForms` over `TemplateForms`
-
+I have been working a little with Angular at my new job, and while I still have a ton to learn, I have become somewhat familiar with how to handle
+user input and how to keep the UI in sync with changes as they are made. In my case, I have been working on a UI that fetches, displays, and allows the editing
+of data records. All of the API logic is defined in a 'service' file. The frontend will make an initial call when the page is loaded, fetching paginated
+records from the database. The data is assigned to a private 'Behavior Subject', and then this data is exposed via a publicly defined observable. The frontend can
+'subscribe' to this public observable when the page is loaded. This means any changes to the data will be automatically propagated and visible. In our case,
+the first 'x' records are fetched and displayed. If the user clicks the 'next page' button, the API is called, it fetches the next 'x' records, the behavior Subject
+is updated, thus updating the observable and the UI. Initially, I was confused by this pattern. It seemed that adding the observable was an unnecessary 
+'middle man'. However-- there is method to the madness! By keeping the Behavior Subject private and only accessible by the service, we ensure that the service 
+is the sole source of truth for the data.  
