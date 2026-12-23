@@ -24,7 +24,6 @@ const getFooterLinks = () => {
 }
 
 
-
 export default function Footer () {
 
     return (

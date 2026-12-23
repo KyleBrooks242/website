@@ -96,14 +96,14 @@ There are 2 major things I want to accomplish on the styling front
 * Cohesive Theme
 * Light/Dark Mode (That BOTH look good. Too often I run into webpages that have light/dark modes, but one or the other is clearly an afterthought)
 
-My inital thought was to use [a color generator like this](https://coolors.co/) to generate a cohesive 
+My initial thought was to use [a color generator like this](https://coolors.co/) to generate a cohesive 
 theme. But despite my best efforts, I wasn't pleased with the results. I decided the world would be better off if I chose from some pre-defined
 themes, courtesy of DaisyUI. 
 
 ![Some of the themes offered by DaisyUI](/blog/daisyUIThemes.png)
 
 The photo above shows some of the many ready-to-go themes DaisyUI offers.
-I settled on 'nord' as my light option and a slightly tweaked variation of 'dark'.
+I settled on 'retro' as my light option and a slightly tweaked variation of 'dark'.
 I wanted a toggle in my navbar, so instead of going the route of creating a `ThemeContext` and `ThemeProvider`, 
 I chose the simpler option of utilizing `document.querySelector` to grab the 
 `html` element and add the appropriate `data-theme` attribute
@@ -113,7 +113,7 @@ I chose the simpler option of utilizing `document.querySelector` to grab the
 import { useState, useEffect } from "react";
 ...
 
-const lightTheme = 'nord';
+const lightTheme = 'retro';
 const darkTheme = 'dark';
 
 export default function NavBar () {

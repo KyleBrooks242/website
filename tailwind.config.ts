@@ -33,7 +33,9 @@ export default {
         },
 
       },
-      "nord",
+      "retro",
+      "material-palenight",
+      "solarized-dark"
     ],
   },
 } satisfies Config;
